@@ -1,0 +1,36 @@
+<?php
+// File: linear_search.php
+
+// Function to perform Linear Search
+// $array - the array to search in
+// $target - the value we are searching for
+// Returns the index if found, or -1 if not found
+function linearSearch($array, $target) {
+    // Loop through each element of the array
+    for ($i = 0; $i < count($array); $i++) {
+        // Check if the current element matches the target
+        if ($array[$i] == $target) {
+            return $i; // Found, return the index
+        }
+    }
+    return -1; // Not found
+}
+
+// Create an array with at least 10 elements
+$myArray = [10, 25, 30, 45, 50, 60, 70, 80, 90, 100];
+
+// Ask user for input
+echo "Enter value to search: ";
+$handle = fopen("php://stdin", "r"); // Open standard input
+$input = trim(fgets($handle)); // Read input and remove extra spaces
+
+// Perform linear search
+$index = linearSearch($myArray, $input);
+
+// Output result
+if ($index != -1) {
+    echo "$input found at index $index.\n";
+} else {
+    echo "$input not found.\n";
+}
+?>
